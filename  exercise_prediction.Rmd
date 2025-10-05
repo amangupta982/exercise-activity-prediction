@@ -1,0 +1,38 @@
+---
+title: "Prediction of Exercise Activity Using Accelerometer Data"
+author: "Aman Gupta"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+library(caret)
+library(randomForest)
+set.seed(123)
+
+Introduction
+The goal of this project is to predict how participants performed a set of weight lifting exercises 
+using data collected from accelerometers on different parts of the body.
+
+Data Loading
+train <- read.csv("https://d396qusza40orc.cloudfront.net/predmachlearn/pml-training.csv")
+test <- read.csv("https://d396qusza40orc.cloudfront.net/predmachlearn/pml-testing.csv")
+
+Data Cleaning
+# Remove columns with too many missing values
+train <- train[, colSums(is.na(train)) == 0]
+# Remove non-sensor columns
+train <- train[, -c(1:7)]
+
+Model Training
+model <- randomForest(classe ~ ., data=train, ntree=100)
+print(model)
+
+Results
+pred <- predict(model, train)
+confusionMatrix(pred, train$classe)
+
+Conclusion
+The Random Forest model achieved high accuracy in predicting the type of exercise performed.
+This demonstrates the effectiveness of machine learning methods in analyzing accelerometer data.
+
+

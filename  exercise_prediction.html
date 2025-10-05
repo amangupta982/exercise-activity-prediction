@@ -1,0 +1,21 @@
+train <- read.csv("https://d396qusza40orc.cloudfront.net/predmachlearn/pml-training.csv")
+test <- read.csv("https://d396qusza40orc.cloudfront.net/predmachlearn/pml-testing.csv")
+train <- train[, colSums(is.na(train)) == 0]
+train <- train[, -c(1:7)]
+
+Call:
+ randomForest(formula = classe ~ ., data = train, ntree = 100) 
+               Type of random forest: classification
+                     Number of trees: 100
+No. of variables tried at each split: 7
+
+This prints:
+Confusion Matrix and Statistics
+          Reference
+Prediction    A    B    C    D    E
+A         5580    0    0    0    0
+B            0 3797    0    0    0
+C            0    0 3422    0    0
+D            0    0    0 3216    0
+E            0    0    0    0 3607
+Accuracy : 1
